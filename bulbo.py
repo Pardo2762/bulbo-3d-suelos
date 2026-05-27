@@ -159,7 +159,7 @@ else:
 q1 = carga_Q / ancho_B
 q2 = carga_Q2 / ancho_B2 if ancho_B2 > 0 else 0.0
 
-resolucion = 250 # Mayor resolución para renderizado premium
+resolucion = 150 # Resolución optimizada para cargar más rápido en celulares
 x_max = max(prof_Z, abs(pos_x2) + ancho_B2) * 1.2 if usar_z2 else prof_Z * 1.5
     
 x = np.linspace(-x_max, x_max, resolucion)
@@ -241,10 +241,10 @@ with tab1:
     fig1.add_shape(type="line", x0=-x_max, y0=0, x1=x_max, y1=0, line=dict(color="#4ADE80", width=2, dash="dot"))
     fig1.add_annotation(x=x_max*0.85, y=-prof_Z*0.03, text="Superficie", showarrow=False, font=dict(color="#4ADE80", size=11))
 
-    fig1.update_layout(**layout_dark, height=650, title="Sección Transversal del Bulbo de Presiones")
+    fig1.update_layout(**layout_dark, height=550, title="Sección Transversal del Bulbo de Presiones")
     fig1.update_xaxes(title='<b>Distancia X (m)</b>', showgrid=True, gridcolor='#1F2937', zerolinecolor='#334155')
-    fig1.update_yaxes(title='<b>Profundidad Z (m)</b>', showgrid=True, gridcolor='#1F2937', autorange="reversed")
-    st.plotly_chart(fig1, use_container_width=True, config={'scrollZoom': True})
+    fig1.update_yaxes(title='<b>Profundidad Z (m)</b>', showgrid=True, gridcolor='#1F2937', autorange="reversed", scaleanchor="x", scaleratio=1)
+    st.plotly_chart(fig1, use_container_width=True, config={'displayModeBar': False})
 
 # ----------------- TAB 2: SUPERFICIE 3D -----------------
 with tab2:
@@ -310,7 +310,7 @@ with tab2:
         ))
     
     fig2.update_layout(
-        **layout_dark, height=700,
+        **layout_dark, height=550,
         scene=dict(
             xaxis_title='X — Transversal (m)',
             yaxis_title='Y — Longitudinal (m)',
